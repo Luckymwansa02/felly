@@ -1,0 +1,13 @@
+{
+  "name": "forex-breakout-filter",
+  "version": "1.0.0",
+  "description": "Strict PDH/PDL breakout filter — H1 confirmed, M15 volume, Forex Factory news",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

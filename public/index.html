@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forex Breakout Filter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo">FX</div>
+          <div>
+            <h1>Breakout Filter</h1>
+            <p class="subtitle">Confirmed PDH/PDL breaks only — not a scanner</p>
+          </div>
+        </div>
+        <button id="scanBtn" class="scan-btn">
+          <span class="btn-icon">⟳</span>
+          Run Filter
+        </button>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-chip active">H1 Close Confirmed</div>
+        <div class="filter-chip active">M15 Volume Cluster</div>
+        <div class="filter-chip active">FF High Impact News</div>
+        <div class="filter-chip active">Score ≥ 7</div>
+      </div>
+    </header>
+
+    <section class="status-bar" id="statusBar">
+      <span id="statusText">Ready — click Run Filter to scan watchlist</span>
+      <span id="lastRun" class="muted"></span>
+    </section>
+
+    <main id="results" class="results">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">◎</div>
+        <p>Press <strong>Run Filter</strong> to check all watchlist pairs against live Dukascopy data and Forex Factory news.</p>
+        <p class="muted small">Only pairs with confirmed H1 PDH/PDL breaks will appear. Uses Yahoo Finance + Forex Factory.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>Data: Yahoo Finance (OHLC) · News: Forex Factory</span>
+      <span id="pairCount">28 pairs in watchlist</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
